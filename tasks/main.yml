@@ -12,6 +12,15 @@
     name: "{{ snmpd_packages }}"
     state: present
 
+# Not every distribution creates the configuration directory.
+- name: Create the configuration directory
+  ansible.builtin.file:
+    path: /etc/snmp
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
 - name: Configure snmpd
   ansible.builtin.template:
     src: snmpd.conf.j2
