@@ -10,6 +10,8 @@
         - snmp
       Alpine:
         - net-snmp-tools
+      Archlinux:
+        - net-snmp
       RedHat: &redhat_snmpwalk_package
         - net-snmp-utils
       Rocky: *redhat_snmpwalk_package
